@@ -931,6 +931,10 @@ async fn prep_launch(
                         cmd.env("STEAM_COMPAT_DATA_PATH", &compat_data_dir);
                     }
                     // proton sets WINEPREFIX internally
+
+                    if util::get_env_var_value(&cmd, "PROTON_USE_XALIA").is_none() {
+                        cmd.env("PROTON_USE_XALIA", "0");
+                    }
                 }
 
                 #[cfg(not(target_os = "linux"))]
